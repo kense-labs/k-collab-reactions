@@ -1,7 +1,7 @@
 namespace collab_reactions;
 
 import std;
-import .internal.core;
+import .internal.collab_reactions_core;
 
 struct ReactionSet {
     count:  i64     = 0,
@@ -26,7 +26,7 @@ fn react(st: ReactionSet&, uid: i64, emoji: i64) -> ReactResult {
     if uid <= 0 || emoji <= 0 {
         return ReactResult { ok: false, rc: 1, total_reactions: st.count };
     }
-    if core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {
+    if collab_reactions_core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {
         return ReactResult { ok: false, rc: 2, total_reactions: st.count };
     }
     if st.count >= 16 {

@@ -1,4 +1,4 @@
-namespace core;
+namespace collab_reactions_core;
 
 import std;
 

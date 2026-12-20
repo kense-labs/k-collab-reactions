@@ -2,7 +2,7 @@
   "scope": "协作消息表情回应幂等管理器，保证同一成员对同一表情的重复重放事件绝不重复累加回应计数。",
   "domain": "用户 ID、表情码与重复回应重放共 16 组表情回应验证。",
   "mutant": [
-    "    if core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {",
+    "    if collab_reactions_core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {",
     "    if false {"
   ]
 }
