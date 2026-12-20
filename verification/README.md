@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `da20b86cf59d808d5d7055dec5256b1da1041a88`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `eb30cf1352532c8768278fb49ca8aa4f5fa2e7e8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为协作消息表情回应幂等管理器，保证同一成员对同一表情的重复重放事件绝不重复累加回应计数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
 - 输入边界为用户 ID、表情码与重复回应重放共 16 组表情回应验证。
-- 契约文件 SHA-256 为 `9ae1126020b8c23d64dd8b1cfcb06a8ccb7769addc627d3a9f42eaf0b64aa1c9`。
+- 契约文件 SHA-256 为 `594438c4a4fc2f34a4aa369e9f1263c4d9e4b39f632cac622fcb9aa99ee75654`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {` 改为 `    if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if collab_reactions_core::has_pair(st.users[..], st.emojis[..], st.count, uid, emoji) {` 改为 `    if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

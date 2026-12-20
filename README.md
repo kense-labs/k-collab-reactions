@@ -1,6 +1,6 @@
 # k-collab-reactions
 
-K1908 · 表情回应 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1908 · 表情回应 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 协作消息表情回应幂等管理器，保证同一成员对同一表情的重复重放事件绝不重复累加回应计数。
 
@@ -11,7 +11,7 @@ K1908 · 表情回应 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_reactions;`：
 
 ```sh
-k add kense-labs/k-collab-reactions --version "^0.1.0"
+k add kense-labs/k-collab-reactions --version "^0.1.1"
 k lock
 k audit
 ```
