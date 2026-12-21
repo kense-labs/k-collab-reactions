@@ -15,14 +15,14 @@ struct ReactResult {
     total_reactions: i64  = 0,
 }
 
-fn reactions_diagnostic(rc: i64) -> const u8[:] {
+inline fn reactions_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_user_or_emoji_id"; }
     if rc == 2 { return "duplicate_reaction_ignored"; }
     return "reaction_set_full";
 }
 
-fn react(st: ReactionSet&, uid: i64, emoji: i64) -> ReactResult {
+inline fn react(st: ReactionSet&, uid: i64, emoji: i64) -> ReactResult {
     if uid <= 0 || emoji <= 0 {
         return ReactResult { ok: false, rc: 1, total_reactions: st.count };
     }
@@ -32,8 +32,9 @@ fn react(st: ReactionSet&, uid: i64, emoji: i64) -> ReactResult {
     if st.count >= 16 {
         return ReactResult { ok: false, rc: 3, total_reactions: st.count };
     }
-    st.users[st.count] = uid;
-    st.emojis[st.count] = emoji;
+    let ci = st.count & 15;
+    st.users[ci] = uid;
+    st.emojis[ci] = emoji;
     st.count += 1;
     return ReactResult { ok: true, rc: 0, total_reactions: st.count };
 }
